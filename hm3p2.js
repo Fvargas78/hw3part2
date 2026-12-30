@@ -1,41 +1,59 @@
+
+// Number Statistics Calculator
+
 function verify() {
-  let num1 = document.getElementById("num1").value;
-  let num2 = document.getElementById("num2").value;
-  let num3 = document.getElementById("num3").value;
 
-  // check if text input value is 'not a number'
-  if (isNaN(num1) || isNaN(num2) || isNaN(num3))
-  {
-    document.getElementById("result").value = ("Invalid entry. Only enter numbers.");
-  }
-  // check for empty text input
-  else if (num1 === "" || num2 === "" || num3 === "") {
-    document.getElementById("result").value = ("Fill in all the blanks with numbers.");
-  }
-  else {
-    // type convert from string to integer for calculations
-    num1 = parseInt(num1)
-    num2 = parseInt(num2)
-    num3 = parseInt(num3)
+    const values = [
+        document.getElementById("num1").value,
+        document.getElementById("num2").value,
+        document.getElementById("num3").value
+    ];
 
-    let sum = num1 + num2 + num3;
-    let average = sum / 3;
-    let product = num1 * num2 * num3;
-    let min = Math.min(num1, num2, num3);
-    let max = Math.max(num1, num2, num3);
+    const result = document.getElementById("result");
 
-    // display result
-    document.getElementById("result").value = (
-      "Sum: " + sum +
-      "\nAverage: " + average +
-      "\nProduct: " + product +
-      "\nMin: " + min +
-      "\nMax: " + max);
-  }
+    result.style.opacity = "1";
 
+    // Validate user input
+
+    if (values.some(value => value.trim() === "")) {
+        result.value = "Please enter all three numbers.";
+        return;
+    }
+
+    const numbers = values.map(Number);
+
+    if (numbers.some(number => !Number.isFinite(number))) {
+        result.value = "Please enter valid numbers.";
+        return;
+    }
+
+    // Perform calculations
+
+    const sum = numbers.reduce((total, number) => total + number, 0);
+
+    const average = sum / numbers.length;
+
+    const product = numbers.reduce((total, number) => total * number, 1);
+
+    const min = Math.min(...numbers);
+
+    const max = Math.max(...numbers);
+
+    // Display results
+
+    result.value = `Sum: ${sum}
+Average: ${average.toFixed(2)}
+Product: ${product}
+Minimum: ${min}
+Maximum: ${max}`;
 }
 
+// Toggle result visibility
+
 function fade() {
-  // fade the textarea
-  $("#result").fadeTo("slow", 0.15);
+
+    const result = document.getElementById("result");
+
+    result.style.opacity =
+        result.style.opacity === "0.15" ? "1" : "0.15";
 }
